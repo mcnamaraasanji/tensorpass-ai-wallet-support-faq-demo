@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent AI Wallet and AI Connect support FAQ demonstration built with TensorPass AI Connect.">
+  <title>AI Wallet Help Desk — Independent AI Connect Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --ink: #17212f;
+      --muted: #637083;
+      --line: #e2e7ed;
+      --accent: #245a76;
+      --accent-dark: #173d53;
+      --soft: #eaf2f6;
+      --green: #176b52;
+      --warning: #805b17;
+      --shadow: 0 14px 38px rgba(22, 37, 53, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    button, input { font: inherit; }
+    .topbar { background: #142c3b; color: #fff; }
+    .topbar-inner { max-width: 1180px; margin: auto; padding: 15px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 720; letter-spacing: -.02em; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; background: #d6e8ef; color: #16384a; display: grid; place-items: center; font-weight: 850; }
+    .top-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+    .top-links a { color: #dce9ef; text-decoration: none; }
+    .wrap { max-width: 1180px; margin: auto; padding: 28px 24px 54px; }
+    .notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 15px; border: 1px solid #e8d8ad; background: #fff9e9; color: #624912; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+    .hero { padding: 34px 0 26px; max-width: 780px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: .13em; margin: 0 0 11px; }
+    h1 { font-size: clamp(32px, 5vw, 49px); line-height: 1.06; letter-spacing: -.045em; margin: 0 0 13px; }
+    .hero p { color: var(--muted); line-height: 1.65; font-size: 16px; margin: 0; max-width: 680px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); gap: 22px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+    .panel-head { padding: 20px 21px 15px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0 0 5px; font-size: 19px; letter-spacing: -.02em; }
+    .panel-head p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .faq-tools { padding: 15px 20px 10px; }
+    .search-wrap { position: relative; }
+    .search-wrap input { width: 100%; border: 1px solid #d6dde5; border-radius: 11px; padding: 12px 14px 12px 40px; outline: none; color: var(--ink); background: #fff; }
+    .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(36, 90, 118, .12); }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #748195; }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; padding: 12px 0 2px; }
+    .chip { border: 1px solid #dce3e9; border-radius: 999px; background: #fff; color: #4c5a6b; font-size: 12px; padding: 7px 11px; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--soft); color: var(--accent-dark); border-color: #b8d0dc; font-weight: 700; }
+    .faq-list { padding: 4px 20px 20px; display: grid; gap: 10px; }
+    .faq-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .faq-card summary { list-style: none; cursor: pointer; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 670; }
+    .faq-card summary::-webkit-details-marker { display: none; }
+    .faq-card summary:after { content: "+"; color: var(--accent); font-size: 21px; font-weight: 450; line-height: 1; }
+    .faq-card[open] summary:after { content: "−"; }
+    .faq-content { padding: 0 14px 14px; color: #536174; font-size: 13px; line-height: 1.6; }
+    .faq-content p { margin: 0 0 9px; }
+    .faq-content ol, .faq-content ul { padding-left: 19px; margin: 7px 0 10px; }
+    .faq-content li { margin: 4px 0; }
+    .source-link { font-size: 12px; font-weight: 650; }
+    .empty { padding: 18px; color: var(--muted); font-size: 13px; text-align: center; }
+    .chat-panel .panel-head { background: #f9fbfc; }
+    .chat-badge { display: inline-flex; padding: 5px 9px; border-radius: 999px; background: #e8f3ed; color: var(--green); font-size: 11px; font-weight: 750; margin-bottom: 9px; }
+    .chat-area { padding: 14px; }
+    aiconnect-chat { display: block; --aic-inline-height: 610px; }
+    .chat-footnote { margin: 12px 5px 2px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .bottom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 21px; }
+    .mini-card { border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 16px; }
+    .mini-card h3 { font-size: 14px; margin: 0 0 7px; }
+    .mini-card p { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 0 0 9px; }
+    .mini-card a { font-size: 12px; font-weight: 700; }
+    .footer { margin-top: 29px; padding-top: 17px; border-top: 1px solid #dfe5eb; color: #6c7889; font-size: 11px; line-height: 1.6; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer strong { color: #405064; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .bottom-grid { grid-template-columns: 1fr; } aiconnect-chat { --aic-inline-height: 560px; } }
+    @media (max-width: 560px) { .topbar-inner { padding: 13px 16px; } .top-links { display: none; } .wrap { padding: 17px 14px 38px; } .hero { padding: 25px 0 20px; } .panel-head { padding: 17px 16px 13px; } .faq-tools { padding: 13px 14px 7px; } .faq-list { padding: 4px 14px 15px; } .chat-area { padding: 8px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">A</span><span>AI Wallet Help Desk</span></div>
+      <nav class="top-links" aria-label="Official resources">
+        <a href="https://tensorpass.app/help" target="_blank" rel="noreferrer">Official Help</a>
+        <a href="https://tensorpass.app/docs" target="_blank" rel="noreferrer">Documentation</a>
+        <a href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noreferrer">AI Connect on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="notice" role="note">
+      <strong>Independent demo.</strong>
+      <span>This is a portfolio demonstration built with public TensorPass AI Connect materials. It is not an official TensorPass support service and cannot access wallet accounts or create support tickets.</span>
+    </div>
+
+    <section class="hero">
+      <p class="eyebrow">Product support demonstration</p>
+      <h1>Let's get your AI Wallet working.</h1>
+      <p>Find clear answers about connecting AI accounts, approving websites, protecting credentials and troubleshooting common AI Connect issues. Browse the help topics or ask the AI assistant.</p>
+    </section>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="faq-title">
+        <div class="panel-head">
+          <h2 id="faq-title">Browse help topics</h2>
+          <p>Search the curated support library. Answers are based on TensorPass's public Help page and developer documentation.</p>
+        </div>
+        <div class="faq-tools">
+          <label class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="faq-search" type="search" placeholder="Search passwords, connection, errors…" aria-label="Search help articles">
+          </label>
+          <div class="chips" id="category-chips" aria-label="Filter help topics"></div>
+        </div>
+        <div class="faq-list" id="faq-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel chat-panel" aria-labelledby="assistant-title">
+        <div class="panel-head">
+          <span class="chat-badge">AI Connect component demo</span>
+          <h2 id="assistant-title">Ask the support assistant</h2>
+          <p>Ask a question in your own words. The assistant can retrieve relevant entries from this demo's read-only support library.</p>
+        </div>
+        <div class="chat-area">
+          <aiconnect-chat id="support-chat" variant="inline" heading="AI Wallet support guide" credit
+            system="You are a careful product-support guide inside an independent portfolio demonstration about TensorPass AI Wallet and AI Connect. You are not TensorPass staff and must never claim to represent official support. Before answering product questions, use search_support_articles or get_support_article to retrieve the relevant published guidance. Use get_escalation_options when the user needs human help. Answer in the user's language, warmly and clearly. Give numbered troubleshooting steps only when the retrieved article supports them. Distinguish AI Wallet account connection, website approval, provider sign-in and AI provider availability. Never ask for passwords, 12 recovery words, API keys, authentication tokens or other secrets. Do not ask users to paste sensitive data into chat. If the published material does not answer the question, say you cannot verify the answer and direct the user to official support. For a security vulnerability, direct the user to report it privately to security@tensorpass.app; never ask them to post it publicly. Do not promise refunds, repairs, response times or outcomes. Clearly explain that this demo does not submit tickets or access a wallet."
+            suggestions='["I forgot my AI Wallet password", "A website cannot connect to my wallet", "Can a website see my API key?", "How do I stop a website using my AI?"]'
+            tool-labels='{"search_support_articles":"Searching support guidance","get_support_article":"Opening support guidance","get_escalation_options":"Checking official support routes"}'></aiconnect-chat>
+          <p class="chat-footnote">This demo has no TensorPass site key. Free answers, Sign in with TensorPass, Explore listing and the Claude/ChatGPT connector are therefore not enabled. AI Wallet or other provider connection options may still be available. If you cannot connect an account, use the searchable help library on the left.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="bottom-grid" aria-label="Official support links">
+      <article class="mini-card">
+        <h3>Contact official support</h3>
+        <p>Report a problem from the end of Settings in AI Wallet, or email TensorPass for questions not covered by its Help page.</p>
+        <a href="mailto:hello@tensorpass.app">hello@tensorpass.app</a>
+      </article>
+      <article class="mini-card">
+        <h3>Check service status</h3>
+        <p>Check whether the website, documentation and email service are running before assuming an issue is on your device.</p>
+        <a href="https://tensorpass.app/status" target="_blank" rel="noreferrer">Open status page ↗</a>
+      </article>
+      <article class="mini-card">
+        <h3>Report a security vulnerability</h3>
+        <p>Security vulnerabilities must be reported privately, not in a public issue or ordinary product-feedback post.</p>
+        <a href="mailto:security@tensorpass.app">security@tensorpass.app</a>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span><strong>AI-assisted independent portfolio exercise</strong> · Prepared by McNamara Asanji Atanga using the public AI Connect Web Components interface. Focus: clear customer guidance, safe troubleshooting and useful escalation notes.</span>
+      <span>Knowledge checked against official pages updated 17 December 2026. Always follow the latest official guidance.</span>
+    </footer>
+  </main>
+
+  <script>
+    // This page keeps its support knowledge in read-only browser memory. It does not save user questions or credentials.
+    const SOURCE_HELP = 'https://tensorpass.app/help';
+    const SOURCE_DOCS = 'https://tensorpass.app/docs';
+    const SOURCE_SECURITY = 'https://tensorpass.app/docs/security';
+
+    const ARTICLES = [
+      {
+        id: 'wallet-install', category: 'Getting started', title: 'What is AI Wallet and how do I get it?',
+        summary: 'AI Wallet keeps AI accounts in an encrypted vault on the visitor’s device.',
+        keywords: 'install download extension chrome edge brave opera firefox safari iphone ipad android tensorpass app wallet get started',
+        answer: 'AI Wallet stores AI accounts in an encrypted vault on the user’s device. On a computer, it is added as a browser extension. On an iPhone or iPad, it is available through the TensorPass app. On Android, use the TensorPass app and the supported browser flow. Use the official download page to select the correct route for your device.',
+        steps: ['Open the official AI Wallet download page.', 'Choose the browser or device you are using.', 'Install the extension or TensorPass app from the linked official store.', 'Open the wallet and follow its setup instructions.'],
+        source: 'Official Help — What is AI Wallet and how do I get it?', url: SOURCE_HELP
+      },
+      {
+        id: 'connect-account', category: 'Accounts & connection', title: 'How do I connect an AI account and approve a website?',
+        summary: 'Sign in to a supported provider in the wallet, then approve a new website when prompted.',
+        keywords: 'connect link account sign in login chatgpt claude gemini openrouter api key approve approval permission website site authorize',
+        answer: 'Connect a supported AI provider inside AI Wallet using the provider’s own sign-in flow, or add a supported API key inside the wallet. When a website first asks to use the wallet, the wallet displays the site host and the account that will answer. Review the request and approve only if you trust the site. A site approved earlier may reconnect without asking again.',
+        steps: ['Open AI Wallet and add or sign in to a supported AI account.', 'Return to the website that uses AI Connect.', 'When the wallet opens an approval window, check the website host and selected account.', 'Approve only when you intended to connect that site.'],
+        source: 'Official Help — Supported accounts and site approval', url: SOURCE_HELP
+      },
+      {
+        id: 'who-pays', category: 'Accounts & connection', title: 'Who pays for AI answers?',
+        summary: 'Answers use the visitor’s own plan, credits or API key; API-key providers bill the key owner.',
+        keywords: 'price cost pay billing subscription usage credits limits plan free answer api key invoice site website',
+        answer: 'With the AI Wallet flow, an answer uses the AI account selected by the visitor. Usage counts against that account’s plan or credits. A provider bills an API key to its owner. AI Connect is designed so the website does not pay the provider for each answer through its own shared provider key. Provider limits and billing still apply.',
+        steps: ['Check which account is selected in AI Wallet.', 'Review that provider’s usage and billing limits.', 'If an API key is in use, check the billing and usage information with that provider.'],
+        source: 'Official Help — Who pays for an answer', url: SOURCE_HELP
+      },
+      {
+        id: 'credential-privacy', category: 'Privacy & security', title: 'Can a website see my password or API key?',
+        summary: 'The wallet does not provide a method for the site to read credentials.',
+        keywords: 'privacy security safe password secret token credential api key vault encryption see read website site data',
+        answer: 'TensorPass says sign-ins and API keys stay in the encrypted wallet vault. The wallet does not provide a site with a method to read those credentials. A site can read the conversation in its page, including answer text and tool calls and results. It also receives the display name and default model of the account in use. The provider receives the conversation because it runs the model. The site’s own MCP server receives the arguments of the tools it exposes.',
+        steps: ['Do not send passwords, recovery words, API keys or authentication tokens to a website or support person.', 'Review the site host and account shown in the wallet approval window.', 'Disconnect a site in the wallet if you no longer want it to use your AI account.'],
+        source: 'Official Help — What a site sees; Security model', url: SOURCE_HELP
+      },
+      {
+        id: 'forgot-password', category: 'Privacy & security', title: 'I forgot my AI Wallet password. What can I do?',
+        summary: 'Use the restore option and your 12 recovery words; whether accounts reappear depends on whether this browser still has the encrypted vault.',
+        keywords: 'forgot password lost reset recovery words phrase seed restore vault unlock cannot access empty new browser different browser device accounts missing',
+        answer: 'On the wallet lock screen, choose Restore and enter your 12 recovery words, then choose a new password. Important: the recovery words derive the vault key, but the encrypted vault itself is stored locally in the browser extension. If this browser still has that encrypted vault, the wallet can restore its accounts. If you restore in a different browser or browser profile that has never held that vault, it starts with an empty vault and you must reconnect your AI accounts. TensorPass does not hold a copy of your vault or recovery words. If the words are lost, TensorPass says it cannot restore the wallet.',
+        steps: ['Check whether you are using the same browser and browser profile where the wallet was originally set up.', 'On the wallet lock screen, choose Restore and enter the 12 recovery words only in the wallet’s own restore screen.', 'If the original encrypted vault is present in that browser, the accounts can be restored; if this is a new browser/profile, expect an empty vault and reconnect your supported AI accounts.', 'After restoration, choose a new password. If the result is unexpected, contact official support without sending your recovery words or credentials.'],
+        warning: 'Never share your 12 recovery words, password, API keys or authentication tokens with anyone, including someone claiming to be support. Do not paste them into this demo or an email.',
+        source: 'Security model — Password and recovery words', url: SOURCE_SECURITY + '#password-and-recovery-words'
+      },
+      {
+        id: 'restore-empty-browser', category: 'Troubleshooting', title: 'I restored AI Wallet in another browser and it is empty. Did recovery fail?',
+        summary: 'An empty vault can be expected in a browser that did not previously store the encrypted wallet data.',
+        keywords: 'restore recovered empty vault new browser different browser profile device missing accounts wallet recovery phrase 12 words',
+        answer: 'Not necessarily. TensorPass’s security model explains that each encrypted vault is stored in that browser’s extension storage. The 12 recovery words derive the key used to decrypt the vault, but they do not sync or copy the encrypted vault from another browser. If you restore in a browser that still holds the encrypted vault, its accounts can reappear. A restore in a different browser starts with an empty vault, so you need to reconnect your AI provider accounts there. The public Help page’s shorter wording does not explain this distinction as fully; see the detailed security model and the related public documentation discussion.',
+        steps: ['Confirm whether this is the same browser profile where the wallet was originally created.', 'If you still have access to the original browser, avoid clearing its extension data or uninstalling the wallet until you have checked the official guidance.', 'If you intentionally moved to a different browser, reconnect your supported AI accounts in the new empty vault.', 'If an empty vault appears in the original browser where the encrypted data should still exist, record the browser, browser version, wallet version and steps taken, then contact official support. Do not include recovery words or credentials.'],
+        warning: 'Do not send your recovery words to support. The support team should not need your password, API key or authentication token to understand this issue.',
+        source: 'Security model — Password and recovery words', url: SOURCE_SECURITY + '#password-and-recovery-words'
+      },
+      {
+        id: 'revoke-site', category: 'Privacy & security', title: 'How do I stop a website from using my AI?',
+        summary: 'Switch the site off in the wallet side panel; pressing Stop only ends one answer.',
+        keywords: 'disconnect revoke remove block stop website site permission approval access disable authorization',
+        answer: 'Open the site in the AI Wallet side panel and switch it off. This stops the site’s answer in progress and makes the wallet show an approval prompt again the next time the site requests access. Pressing Stop in the side panel ends one answer but does not remove the site’s approval.',
+        steps: ['Open the website that you want to disconnect.', 'Open the AI Wallet side panel.', 'Find that website and switch its access off.', 'The next request from that site should require approval again.'],
+        source: 'Official Help — Site approval and revocation', url: SOURCE_HELP
+      },
+      {
+        id: 'signin-fails', category: 'Troubleshooting', title: 'A provider sign-in does not finish.',
+        summary: 'Check the wallet side panel for the failure reason and retry the provider flow from there.',
+        keywords: 'sign in login authentication oauth popup code redirect stuck not finish error chatgpt codex provider',
+        answer: 'If a sign-in check fails, the AI Wallet side panel shows the reason. A button in the panel opens the provider’s sign-in window again. Some providers ask you to approve a code on their page; others redirect the window so the wallet can collect the result. The provider account page also lists known issues. For ChatGPT’s “Sign in to Codex with ChatGPT” page, TensorPass’s Help page says to enable device-code sign-in in ChatGPT Security settings and then reopen the page from the wallet.',
+        steps: ['Open the AI Wallet side panel and read the displayed failure reason.', 'Use the retry button in the panel to reopen the provider’s sign-in flow.', 'Complete any approval or redirect step on the provider’s own page.', 'If the problem continues, consult the provider-specific known issues and contact official support.'],
+        source: 'Official Help — How sign-ins finish', url: SOURCE_HELP
+      },
+      {
+        id: 'reload-after-update', category: 'Troubleshooting', title: 'A website asks me to reload after AI Wallet updated.',
+        summary: 'Reload the website page that was already open when the extension updated.',
+        keywords: 'update extension reload refresh disconnected page browser chrome wallet updated not connected',
+        answer: 'TensorPass explains that Chrome can disconnect the wallet from pages that were already open when the extension updated or reloaded. Reload the affected website page so it can connect to the wallet again.',
+        steps: ['Save any work in the affected page.', 'Reload the website tab.', 'Try the AI feature again and reconnect if the wallet asks you to.'],
+        source: 'Official Help — After a wallet update', url: SOURCE_HELP
+      },
+      {
+        id: 'ai-unavailable', category: 'Troubleshooting', title: 'A site says AI is unavailable or shows an error code.',
+        summary: 'Use the error code to identify the wallet condition; provider errors may come from the provider itself.',
+        keywords: 'unavailable error error code number provider down refused account status wallet protocol',
+        answer: 'The number shown is the wallet error code; its meaning is listed on the wallet protocol page. If a provider is down or refuses an account, the page may show the provider’s own message. Check the relevant provider’s status page and the TensorPass service status page before repeating the same action many times.',
+        steps: ['Record the exact error code and the step that produced it. Do not include credentials.', 'Check the meaning of the code in the wallet protocol documentation.', 'Check the provider status page if the error appears provider-related.', 'If unresolved, report the issue through AI Wallet Settings or official support.'],
+        source: 'Official Help — The wallet’s errors', url: SOURCE_HELP
+      },
+      {
+        id: 'add-aiconnect', category: 'For website owners', title: 'How does a website add AI Connect?',
+        summary: 'Choose the quickstart for the site’s framework; use an MCP server when the AI needs the site’s data or tools.',
+        keywords: 'developer website owner integration install sdk quickstart react next javascript vue svelte shopify wordpress mcp tools',
+        answer: 'AI Connect provides ready-made interfaces as React components or Web Components. The official documentation has quickstarts for React, Next.js, plain JavaScript, Vue, Svelte, Shopify and WordPress. A website exposes its own tools through an MCP server when the AI feature needs to read the site’s data. The Web Components quickstart can add a chat without a React build step.',
+        steps: ['Choose the quickstart that matches the site’s stack.', 'Add the AI Connect interface module.', 'Configure the site’s MCP server only when the AI needs access to site data or tools.', 'Test the first-visit connection and website-approval flow.'],
+        source: 'AI Connect documentation and MCP tools guide', url: SOURCE_DOCS
+      }
+    ];
+
+    const CATEGORIES = ['All topics', ...new Set(ARTICLES.map((article) => article.category))];
+    const state = { query: '', category: 'All topics' };
+    const list = document.getElementById('faq-list');
+    const search = document.getElementById('faq-search');
+    const chips = document.getElementById('category-chips');
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    }
+
+    function scoreArticle(article, query) {
+      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!terms.length) return 1;
+      const haystack = [article.title, article.summary, article.category, article.keywords, article.answer].join(' ').toLowerCase();
+      return terms.reduce((score, term) => score + (haystack.includes(term) ? 1 : 0), 0);
+    }
+
+    function renderArticles() {
+      const matches = ARTICLES
+        .filter((article) => state.category === 'All topics' || article.category === state.category)
+        .map((article) => ({ article, score: scoreArticle(article, state.query) }))
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((entry) => entry.article);
+      if (!matches.length) {
+        list.innerHTML = '<div class="empty">No matching articles. Try different words or contact official TensorPass support.</div>';
+        return;
+      }
+      list.innerHTML = matches.map((article) => `
+        <details class="faq-card">
+          <summary>${escapeHtml(article.title)}</summary>
+          <div class="faq-content">
+            <p>${escapeHtml(article.answer)}</p>
+            ${article.steps?.length ? `<strong>Suggested steps</strong><ol>${article.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : ''}
+            ${article.warning ? `<p><strong>Security note:</strong> ${escapeHtml(article.warning)}</p>` : ''}
+            <a class="source-link" href="${escapeHtml(article.url)}" target="_blank" rel="noreferrer">${escapeHtml(article.source)} ↗</a>
+          </div>
+        </details>`).join('');
+    }
+
+    function renderCategories() {
+      chips.innerHTML = CATEGORIES.map((category) => `<button class="chip" type="button" data-category="${escapeHtml(category)}" aria-pressed="${state.category === category}">${escapeHtml(category)}</button>`).join('');
+    }
+
+    search.addEventListener('input', () => { state.query = search.value.trim(); renderArticles(); });
+    chips.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-category]');
+      if (!button) return;
+      state.category = button.dataset.category;
+      renderCategories();
+      renderArticles();
+    });
+    renderCategories();
+    renderArticles();
+
+    // AI Connect reads tools from this object. It is assigned before the deferred Web Components script upgrades the element.
+    const supportTools = {
+      async listTools() {
+        return [
+          {
+            name: 'search_support_articles',
+            description: 'Search the independent demo support library for official AI Wallet and AI Connect guidance. Use this before answering a product-support question.',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                query: { type: 'string', description: 'The user’s issue or question, in their own words.' },
+                category: { type: 'string', enum: CATEGORIES.filter((item) => item !== 'All topics'), description: 'Optional category filter.' }
+              },
+              required: ['query']
+            },
+            annotations: { readOnlyHint: true }
+          },
+          {
+            name: 'get_support_article',
+            description: 'Retrieve one complete support article by its ID after search results identify the correct article.',
+            inputSchema: {
+              type: 'object',
+              properties: { articleId: { type: 'string', enum: ARTICLES.map((article) => article.id) } },
+              required: ['articleId']
+            },
+            annotations: { readOnlyHint: true }
+          },
+          {
+            name: 'get_escalation_options',
+            description: 'Return official human-support and security-reporting routes. Use when the demo library cannot safely resolve the question.',
+            inputSchema: { type: 'object', properties: {} },
+            annotations: { readOnlyHint: true }
+          }
+        ];
+      },
+      async callTool(name, args = {}) {
+        if (name === 'search_support_articles') {
+          const query = String(args.query ?? '').slice(0, 500);
+          const category = typeof args.category === 'string' ? args.category : null;
+          const results = ARTICLES
+            .filter((article) => !category || article.category === category)
+            .map((article) => ({ article, score: scoreArticle(article, query) }))
+            .filter((entry) => entry.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 5)
+            .map(({ article }) => ({
+              id: article.id, category: article.category, title: article.title,
+              summary: article.summary, answer: article.answer, steps: article.steps,
+              warning: article.warning ?? null, source: article.source, url: article.url
+            }));
+          return JSON.stringify({ results, message: results.length ? undefined : 'No matching article was found. Do not invent an answer; use official escalation options.' });
+        }
+        if (name === 'get_support_article') {
+          const article = ARTICLES.find((item) => item.id === args.articleId);
+          return article ? JSON.stringify(article) : JSON.stringify({ error: 'Article not found.' });
+        }
+        if (name === 'get_escalation_options') {
+          return JSON.stringify({
+            official_help: SOURCE_HELP,
+            report_problem_in_wallet: 'In AI Wallet, open Settings and choose Report a problem at the end of Settings.',
+            general_questions: 'hello@tensorpass.app',
+            security_vulnerabilities: 'security@tensorpass.app (report privately; do not post a vulnerability publicly)',
+            service_status: 'https://tensorpass.app/status',
+            note: 'This independent demo cannot submit tickets, see account details or guarantee a response.'
+          });
+        }
+        return JSON.stringify({ error: `Unknown tool: ${String(name)}` });
+      }
+    };
+
+    document.getElementById('support-chat').tools = supportTools;
+  </script>
+</body>
+</html>

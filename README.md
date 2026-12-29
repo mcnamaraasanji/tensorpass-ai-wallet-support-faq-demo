@@ -14,7 +14,7 @@ This is an AI-assisted, independent portfolio exercise prepared for a Support Sp
 
 ## Run the demo
 
-This project has no build step, no embedded model-provider API key and no third-party runtime dependency beyond the AI Connect Web Components script. A tiny Node.js static server is included so StackBlitz can launch the preview. No TensorPass site key is configured in this portfolio snapshot. Under TensorPass's current documentation, a site key enables free answers for visitors without AI Wallet, Sign in with TensorPass, Explore listing and the Claude/ChatGPT connector; those four features are not enabled here. The connection window may still offer AI Wallet or other provider options available without a site key. Do not describe the demo as having those site-key features.
+This project has no build step, no embedded model-provider API key and no third-party runtime dependency beyond the AI Connect Web Components script. A tiny Node.js static server is included so StackBlitz can launch the preview. A public TensorPass site key is configured for the registered StackBlitz webcontainer.io preview domain. The shared-host preview is not eligible for TensorPass Explore listing. Provider availability and successful assistant responses must be tested in the browser before claiming the live integration works.
 
 ### Easiest browser-based setup: StackBlitz
 
@@ -24,7 +24,7 @@ This project has no build step, no embedded model-provider API key and no third-
 4. Start the project with `npm start` if it does not launch automatically.
 5. Open the preview in its own top-level browser tab, not only inside the editor iframe.
 6. Use the searchable FAQ library immediately. To test the AI assistant, use AI Wallet or a supported web-account sign-in offered by AI Connect.
-7. Ask one of the suggested questions, then try a follow-up question that requires searching a second article. Note that no TensorPass site key is configured: free answers, Sign in with TensorPass, Explore listing and the Claude/ChatGPT connector are not enabled in this snapshot.
+7. Ask one of the suggested questions, then try a follow-up question that requires searching a second article. The public site key is configured for the registered preview. Check the actual connection choices and test an assistant response. The shared-host preview is not eligible for TensorPass Explore listing.
 
 ### Run locally on a computer
 

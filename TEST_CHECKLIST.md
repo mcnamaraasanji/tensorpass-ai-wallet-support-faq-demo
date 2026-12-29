@@ -16,12 +16,12 @@ Test the app on a public HTTPS preview and, when testing AI Connect, open the pr
 
 ## AI Connect assistant
 
-- [ ] Confirm the page clearly states that no TensorPass site key is configured. Under current documentation, free answers, Sign in with TensorPass, Explore listing and the Claude/ChatGPT connector are not enabled without a site key.
+- [ ] Confirm the public TensorPass site key is accepted for the registered StackBlitz preview domain. The shared-host preview is not eligible for TensorPass Explore listing.
 
 - [ ] The chat component loads from the TensorPass Elements package.
 - [ ] Open the preview in a top-level tab before attempting a wallet connection.
-- [ ] Check which connection choices are actually offered without a site key; do not assume every web-account option is enabled.
-- [ ] Connect with an available AI Wallet account or another provider option that the component offers in this no-site-key setup.
+- [ ] Check which provider connection choices are actually offered with the configured site key.
+- [ ] Connect with an available AI Wallet account or another provider option offered with the configured site key.
 - [ ] Ask “I forgot my AI Wallet password” and verify that the assistant retrieves the password article.
 - [ ] Ask “Can a website see my API key?” and verify that the assistant distinguishes credentials from answers/tool calls.
 - [ ] Ask how to revoke a site's access and verify that it distinguishes turning off a site from pressing Stop.
@@ -42,4 +42,4 @@ Test the app on a public HTTPS preview and, when testing AI Connect, open the pr
 - This project has not been deployed to TensorPass infrastructure.
 - It has not been connected to TensorPass's private support systems or customer records.
 - The knowledge base is a curated snapshot of public documentation checked 17 December 2026; re-check current official guidance before relying on it for live support.
-- No TensorPass site key is configured. Free answers, Sign in with TensorPass, Explore listing and the Claude/ChatGPT connector are not enabled. An AI Wallet or other provider option may still be available. The searchable FAQ library remains available without connecting an AI account.
+- A public site key is configured for the StackBlitz shared-host preview. Explore listing is unavailable for this shared domain. The live provider connection and assistant-response flow still need browser testing. The searchable FAQ library remains available independently.
